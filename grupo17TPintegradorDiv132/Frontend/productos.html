@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header>
+    <h1>Autoservicio de Ropa</h1>
+    <nav>
+        <button onclick="location.href='carrito.html'">Carrito</button>
+        <button onclick="location.href='index.html'">Salir</button>
+    </nav>
+</header>
+
+<h2>Catálogo</h2>
+
+<div class="categorias">
+    <button class="catBtn" data-cat="remeras">Remeras</button>
+    <button class="catBtn" data-cat="zapatillas">Zapatillas</button>
+</div>
+
+<div id="productos" class="grid-productos"></div>
+
+<div class="paginacion">
+    <button id="prev">Anterior</button>
+    <span id="paginaActual">1</span>
+    <button id="next">Siguiente</button>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/productos.js"></script>
+</body>
+</html>
