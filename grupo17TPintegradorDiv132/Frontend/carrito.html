@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Carrito de Compras</title>
+    <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
     <script src="js/carrito.js" defer></script>
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,13 +15,12 @@
     />
   <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-  <link rel="icon" type="image/png" href="http://localhost:3000/img/iconIndex.png">
 
 </head>
   <body>
     <img src="http://localhost:3000/img/logoConTexto.png" id="imagen-logo-texto" alt="logo">
-      <div class="ropa-fixed-logo">
-        <div class="ropa-info">
+      <div class="Ropa-fixed-logo">
+        <div class="Ropa-info">
           <p>Creado por</p>
           <p>Marcos Escalera</p>
         </div>
@@ -31,11 +31,11 @@
           <a href="index.html">
             <li>Productos</li>
           </a>
-          <a href="carrito.html">
-            <li>Carrito</li>
-          </a>
         </ul>
       </nav>
+      <a href="carrito.html" id="link-carrito">
+        <ion-icon name="cart-outline"></ion-icon>
+      </a>
     </header>
 
     <main id="main-carrito">

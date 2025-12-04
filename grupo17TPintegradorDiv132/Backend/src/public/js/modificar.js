@@ -2,7 +2,6 @@ let contenedorProductos = document.getElementById("listadoProductos");
 let form = document.getElementById("getProductos-form")
 let contenedorFormulario = document.getElementById("contenedorFormulario")
 const URL_BASE = "http://localhost:3000/";
-
 form.addEventListener("submit", async event => {
     event.preventDefault() // prevenimos el envio por defecto del form
 
@@ -13,38 +12,41 @@ form.addEventListener("submit", async event => {
 
     let idProducto = data.idProd;
     console.log(idProducto);
-    
-    try{
-        let respuesta = await fetch(`${URL_BASE}api/productos/${idProducto}`);
-        if (respuesta.ok){
-            let datos = await respuesta.json();
-            let producto = datos.payload[0];    
-            mostrarProducto(producto)
-            }else{
-                alert(`No existe producto con id ${idProducto}`)
-            }
-    }catch(error){
-        console.error(error)
-    }
-})
 
-function mostrarProducto(p){
+    try {
+        let respuesta = await fetch(`${URL_BASE}api/productos/${idProducto}`);
+        if (respuesta.ok) {
+            let datos = await respuesta.json();
+            let producto = datos.payload[0];
+            mostrarProducto(producto)
+        } else {
+            alert(`No existe producto con id ${idProducto}`)
+        }
+    } catch (error) {
+        console.error(error)
+
+    }
+
+}
+)
+
+function mostrarProducto(p) {
     let htmlProducto = `<li class="li-listados">
-        <img src="${URL_BASE}${p.img_url}" alt="${p.nombre}" class="img-listados">
-        <p>Id: ${p.id} &nbsp; Nombre: ${p.nombre}</p>
-        <strong>Precio: $${p.precio}</strong>
-        </li>
-        <li class="li-botonera">
-            <input type="button" id="updateProduct_button" value="Actualizar producto">
-        </li>`;
+                        <img src="${URL_BASE}${p.img_url}" alt="${p.nombre}" class="img-listados">
+                        <p>Id: ${p.id} &nbsp; Nombre: ${p.nombre}</p>
+                        <strong>Precio: $${p.precio}</strong>
+                        </li>
+                            <li class="li-botonera">
+                            <input type="button" id="updateProduct_button" value="">
+                        </li>`;
     contenedorProductos.innerHTML = htmlProducto
     let updateProduct_button = document.getElementById("updateProduct_button");
 
     updateProduct_button.addEventListener("click", event => {
         crearFormularioPut(event, p);
     })
-}
 
+}
 async function crearFormularioPut(event, producto) {
     event.stopPropagation();
     console.table(producto);
@@ -99,33 +101,33 @@ async function crearFormularioPut(event, producto) {
 
     fileInput.addEventListener('change', () => {
         if (fileInput.files.length) {
-        showFile(fileInput.files[0]);
+            showFile(fileInput.files[0]);
         }
     });
 
     ['dragenter', 'dragover'].forEach(eventName => {
         dropArea.addEventListener(eventName, e => {
-        e.preventDefault();
-        dropArea.classList.add('dragover');
+            e.preventDefault();
+            dropArea.classList.add('dragover');
         });
     });
 
     ['dragleave', 'drop'].forEach(eventName => {
         dropArea.addEventListener(eventName, e => {
-        e.preventDefault();
-        dropArea.classList.remove('dragover');
+            e.preventDefault();
+            dropArea.classList.remove('dragover');
         });
     });
 
     dropArea.addEventListener('drop', e => {
         const files = e.dataTransfer.files;
         if (files.length) {
-        fileInput.files = files;
-        showFile(files[0]);
+            fileInput.files = files;
+            showFile(files[0]);
         }
     });
 
-    
+
     updateProducts_form.addEventListener("submit", event => {
         actualizarProducto(event);
     });
@@ -134,43 +136,44 @@ async function crearFormularioPut(event, producto) {
 async function actualizarProducto(event) {
     event.preventDefault();
     event.stopPropagation();
-    
+
     let formData = new FormData(event.target);
     console.table(formData)
-    
-    try{
+
+    try {
         let respuesta = await fetch("http://localhost:3000/api/productos", {
-            method:"PUT",
+            method: "PUT",
             body: formData
         }
-    );
-    console.log(respuesta);
-    
-    let resultado = await respuesta.json();
-    console.log(resultado);
-    
-    if (respuesta.ok){
-        console.log(resultado.message);
-        contMensajeCreado.innerHTML = "<h1 id='prodCreado'>Producto Actualizado</h1>";
-        contMensajeCreado.style.display = "flex";
-        setTimeout(() => {
-            contMensajeCreado.style.display = "none";
-        }, 5000);
-        contenedorProductos.innerHTML = ""
-        contenedorFormulario.innerHTML = ""
-    }else{
-        console.table(formData);
-        console.error("Error al enviar los datos, ", resultado.message);
-        contMensajeCreado.innerHTML = "<h1 id='prodNoCreado'>Error: Producto no actualizado</h1>";
-        contMensajeCreado.style.display = "flex";
-        setTimeout(() => {
-            contMensajeCreado.style.display = "none";
-        }, 5000);
+        );
+        console.log(respuesta);
+
+        let resultado = await respuesta.json();
+        console.log(resultado);
+
+        if (respuesta.ok) {
+            console.log(resultado.message);
+            contMensajeCreado.innerHTML = "<h1 id='prodCreado'>Producto Actualizado</h1>";
+            contMensajeCreado.style.display = "flex";
+            setTimeout(() => {
+                contMensajeCreado.style.display = "none";
+            }, 5000);
+            contenedorProductos.innerHTML = ""
+            contenedorFormulario.innerHTML = ""
+        } else {
+            console.table(formData);
+            console.error("Error al enviar los datos, ", resultado.message);
+            contMensajeCreado.innerHTML = "<h1 id='prodNoCreado'>Error: Producto no actualizado</h1>";
+            contMensajeCreado.style.display = "flex";
+            setTimeout(() => {
+                contMensajeCreado.style.display = "none";
+            }, 5000);
+        }
+    } catch (error) {
+        console.error("Error al enviar los datos: ", error)
+        alert("Error al procesar la solicitud")
     }
-}catch(error){
-    console.error("Error al enviar los datos: " , error)
-    alert("Error al procesar la solicitud")
-}}
+}
 
 // multer subir imagen
 const API_URL = "http://localhost:3000/";

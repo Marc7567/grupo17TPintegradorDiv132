@@ -1,47 +1,54 @@
 const URL_BASE = "http://localhost:3000/"
 const API_BASE_URL = URL_BASE + "api/productos";
 
-let todosLasRopas = {};
+const prodPorPag = 8;
+let todasLasRopas = {};
 let carrito = [];
 let paginaActual = 1
-sessionStorage.setItem("categoriaActual","todos")
-sessionStorage.setItem("ordenActual","")
+sessionStorage.setItem("categoriaActual", "todos")
+sessionStorage.setItem("ordenActual", "")
 
-function verificarNombreIngresado(){
-    if (!sessionStorage.getItem("nombreCliente")){
+function verificarNombreIngresado() {
+    if (!sessionStorage.getItem("nombreCliente")) {
         location.href = "bienvenido.html"
     }
 }
 
-async function obtenerRopas(limit, offset, categoria="todos",orderBy="") {
+async function obtenerJuegos(limit, offset, tipo = "todos", orderBy = "") {
     try {
-    const reqParams = `?limit=${limit}&offset=${offset}&soloActivos=true&categoria=${categoria}&orderBy=${orderBy}`
-    const respuesta = await fetch(`${API_BASE_URL}${reqParams}`);
-    const datos = await respuesta.json();
+        const reqParams = `?limit=${limit}&offset=${offset}&soloActivos=true&categoria=${tipo}&orderBy=${orderBy}`
+        const respuesta = await fetch(`${API_BASE_URL}${reqParams}`);
+        const datos = await respuesta.json();
 
-    console.log("Datos de las Ropas de la API:", datos);
-    if(!datos || !datos.payload || !datos.payload.rows || datos.payload.total == null){
-        return{rows: [], total: 0};
-    }
-    return datos.payload
+        console.log("Datos de los juegos de la API:", datos);
+        if (!datos || !datos.payload || !datos.payload.rows || datos.payload.total == null) {
+            return { rows: [], total: 0 };
+        }
+
+        return datos.payload
 
     } catch (error) {
         console.error("Hubo un error al obtener la Ropa:", error);
         return [];
     }
 }
+
+
 function guardarCarritosessionStorage() {
-    sessionStorage.setItem("carritoRopas", JSON.stringify(carrito));
+    sessionStorage.setItem("carritoRopa", JSON.stringify(carrito));
 }
 
 function cargarCarritosessionStorage() {
-    const carritoGuardado = sessionStorage.getItem("carritoRopas");
+    const carritoGuardado = sessionStorage.getItem("carritoRopa");
     if (carritoGuardado) {
         carrito = JSON.parse(carritoGuardado);
     }
 }
+
+
 //**************************variables globales*****************************//
-let contenedorRopas = document.getElementById("contenedor-productos");
+
+let contenedorRopa = document.getElementById("contenedor-productos");
 
 const botonOrdenarNombre = document.getElementById("ordenar-por-nombre");
 
@@ -53,75 +60,76 @@ const h1 = document.getElementById('bienvenida');
 
 let paginaActualIndice = document.getElementById("paginaActual")
 
+const linkCarrito = document.getElementById("link-carrito")
+
 //*************************************************************************//
-async function filtrarProductos(categoria) {
-    let {rows} = await obtenerRopas(10, (paginaActual - 1) * 10, categoria);
-    mostrarProductos(rows);
+async function filtrarProductos(tipo) {
+    let { rows } = await obtenerJuegos(prodPorPag, (paginaActual - 1) * prodPorPag, tipo);
+    mostrarProductosAnimacion(rows);
 }
 
-function mostrarNombreBienvenidaCliente(){
+function mostrarNombreBienvenidaCliente() {
+
     const nombre = sessionStorage.getItem('nombreCliente');
-    
+
     h1.textContent = `Bienvenido ${nombre}!`;
 }
 function mostrarProductos(array) {
     let cartaProducto = "";
     array.forEach((ropa) => {
-    cartaProducto += `
+        cartaProducto += `
         <div class="card-producto">
-            <img src="${URL_BASE}${ropa.img_url || "img/placeholder.png"}" alt="${ropa.nombre}" class="img-producto">
-            <h3>${ropa.nombre}</h3>
-            <p>${ropa.talla.toUpperCase()}</p>
-            <p>$ ${ropa.precio}</p>
-            <button class="boton-agregar-a-carrito" onclick="agregarACarrito(${ 
-            ropa.id 
+          <img src="${URL_BASE}${ropa.img_url || "img/placeholder.png"}" alt="${ropa.nombre}" class="img-producto">
+          <h3>${ropa.nombre}</h3>
+          <p>${ropa.tipo.toUpperCase()}</p>
+          <p>$ ${ropa.precio}</p>
+          <button class="boton-agregar-a-carrito" onclick="agregarACarrito(${ropa.id
             })"><img src="http://localhost:3000/img/svg-cart.svg" alt="" srcset="" class="add-cart-svg"></button>
         </div>
-    `;      
+      `;
     });
-    contenedorRopas.innerHTML = cartaProducto;
+    contenedorRopa.innerHTML = cartaProducto;
 }
 
-function mostrarProductosReordenamiento(productos) {
+function mostrarProductosAnimacion(productos) {
     const contenedor = document.getElementById("contenedor-productos");
-
-    //desaparecer los productos
+    // desaparecer los productos
     contenedor.classList.add("fade-out");
-
     setTimeout(() => {
-        //mostrar productos desaparecidos
+        // mostrar productos desaparecidos
         mostrarProductos(productos);
-
-        //aparecer productos ordenados
+        // aparecer productos ordenados
         contenedor.classList.remove("fade-out");
-    }, 400); 
+    }, 400);
 }
 
 function agregarACarrito(id) {
-    console.log(todosLasRopas);
-    
-    const ropa = todosLasRopas.rows.find((r) => r.id === id);
+    console.log(todasLasRopas);
+
+    const ropa = todasLasRopas.rows.find((r) => r.id === id);
 
     const itemExistente = carrito.find((item) => item.id === id);
 
     if (itemExistente) {
         itemExistente.cantidad += 1;
     } else {
-    carrito.push({
-        id: ropa.id,
-        nombre: ropa.nombre,
-        talla: ropa.talla,
-        precio: ropa.precio,
-        img_url: ropa.img_url,
-        cantidad: 1,
+        carrito.push({
+            id: ropa.id,
+            nombre: ropa.nombre,
+            tipo: ropa.tipo,
+            precio: ropa.precio,
+            img_url: ropa.img_url,
+            cantidad: 1,
         });
     }
+    linkCarrito.classList.remove("rotate");
+    linkCarrito.classList.add("rotate");
+    setTimeout(() => linkCarrito.classList.remove("rotate"), 250);
 
-    //console.log(carrito);
-
+    //  console.log(carrito);
     guardarCarritosessionStorage();
-    //alert(`${ropa.nombre} agregado al carrito!`);
 }
+
 
 //******************Ordenamiento*******************//
 function ordenarPorPrecio() {
@@ -129,51 +137,56 @@ function ordenarPorPrecio() {
 }
 
 function ordenarPorNombre() {
-    mostrarProductosReordenamiento(
-        [...todosLasRopas.rows].sort((a, b) => a.nombre.localeCompare(b.nombre))
+    mostrarProductosAnimacion(
+        [...todasLasRopas.rows].sort((a, b) => a.nombre.localeCompare(b.nombre))
     );
 }
 
 async function pasarDePagina() {
-    const { rows,total } = await obtenerRopas(1, 0,sessionStorage.getItem("categoriaActual")); // solo para obtener total  
-    let maximasPagDisp = total / 10
-    if (paginaActual < maximasPagDisp){
-        init(10,paginaActual * 10,sessionStorage.getItem("categoriaActual"),sessionStorage.getItem("ordenActual"))
-        paginaActual ++;
+    const { rows, total } = await obtenerJuegos(1, 0, sessionStorage.getItem("categoriaActual")); // solo para obtener total  
+    let maximasPagDisp = total / prodPorPag
+    if (paginaActual < maximasPagDisp) {
+        init(prodPorPag, paginaActual * prodPorPag, sessionStorage.getItem("categoriaActual"), sessionStorage.getItem("ordenActual"))
+        paginaActual++;
         paginaActualIndice.innerHTML = `${paginaActual}`
     }
     console.log(paginaActual);
+
 }
 async function volverPaginaAtras() {
-    if (paginaActual > 1){
+    if (paginaActual > 1) {
         paginaActual -= 1;
-        init(10,paginaActual * 10 - 10,sessionStorage.getItem("categoriaActual"),sessionStorage.getItem("ordenActual"))
+        init(prodPorPag, paginaActual * prodPorPag - prodPorPag, sessionStorage.getItem("categoriaActual"), sessionStorage.getItem("ordenActual"))
         paginaActualIndice.innerHTML = `${paginaActual}`
-    }  
-    console.log(paginaActual);  
+    }
+    console.log(paginaActual);
+
 }
 
+
 //************************************************************************ *//
-async function init(limit=10,offset=0,categoria="todos",orderBy="") {
+
+async function init(limit = prodPorPag, offset = 0, tipo = "todos", orderBy = "") {
     verificarNombreIngresado()
     mostrarNombreBienvenidaCliente();
     cargarCarritosessionStorage();
-    const {rows,total} = await obtenerJuegos(limit,offset,categoria,orderBy);
+    const { rows, total } = await obtenerJuegos(limit, offset, tipo, orderBy);
     console.log(rows)
     if (rows && rows.length > 0) {
-        todosLasRopas = {rows,total};
-        mostrarProductos(rows);
-    }else {
+        todasLasRopas = { rows, total };
+        mostrarProductosAnimacion(rows);
+    } else {
         console.error("No se pudo obtener o el array está vacío.");
     }
 }
 
-init(10,0);
+init(prodPorPag, 0);
+
 
 botonCategoria.addEventListener("click", event => {
-    if (event.target.value !== sessionStorage.getItem("categoriaActual")){
-        sessionStorage.setItem("categoriaActual",event.target.value)
-        for (let i = 0 ; i < paginaActual; i++){
+    if (event.target.value !== sessionStorage.getItem("categoriaActual")) {
+        sessionStorage.setItem("categoriaActual", event.target.value)
+        for (let i = 0; i < paginaActual; i++) {
             volverPaginaAtras()
         }
         filtrarProductos(event.target.value);
@@ -182,11 +195,11 @@ botonCategoria.addEventListener("click", event => {
 });
 
 botonOrdenarNombre.addEventListener("click", () => {
-    sessionStorage.setItem("ordenActual","nombre")
-    init(10,(paginaActual-1)*10,sessionStorage.getItem("categoriaActual"),"nombre")
+    sessionStorage.setItem("ordenActual", "nombre")
+    init(prodPorPag, (paginaActual - 1) * prodPorPag, sessionStorage.getItem("categoriaActual"), "nombre")
 });
 
 botonOrdenarPrecio.addEventListener("click", () => {
-    sessionStorage.setItem("ordenActual","precio")
-    init(10,(paginaActual-1)*10,sessionStorage.getItem("categoriaActual"),"precio")
+    sessionStorage.setItem("ordenActual", "precio")
+    init(prodPorPag, (paginaActual - 1) * prodPorPag, sessionStorage.getItem("categoriaActual"), "precio")
 });

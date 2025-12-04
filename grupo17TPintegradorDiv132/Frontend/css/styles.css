@@ -9,10 +9,10 @@ html {
   /* background-color: #003791; */
   height: 100%;
   /* background: linear-gradient(180deg, #003791, #000000); */
-  background-image: url("https://images.unsplash.com/photo-1621947081720-86970823b77a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGZvbmRvJTIwZGUlMjBwYW50YWxsYSUyMGRlJTIwcGxheXN0YXRpb258ZW58MHx8MHx8fDA%3D&fm=jpg&q=60&w=3000");
+  /* background-image: url("https://images.unsplash.com/photo-1621947081720-86970823b77a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGZvbmRvJTIwZGUlMjBwYW50YWxsYSUyMGRlJTIwcGxheXN0YXRpb258ZW58MHx8MHx8fDA%3D&fm=jpg&q=60&w=3000"); */
   background-repeat: no-repeat;
   background-size: cover;
-  color: white;
+  color: black;
   background-attachment: fixed;
   font-family: "Momo Trust Display", sans-serif;
   height: 100%;

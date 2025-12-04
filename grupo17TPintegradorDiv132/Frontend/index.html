@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="js/index.js" defer></script>
-    <title>tienda de Ropa</title>
+    <title>tienda de juegos</title>
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,31 +25,24 @@
           <a href="index.html">
             <li>Productos</li>
           </a>
-          <a href="carrito.html">
-            <li>Carrito</li>
-          </a>
         </ul>
       </nav>
+      <a href="carrito.html" id="link-carrito">
+        <ion-icon name="cart-outline"></ion-icon>
+      </a>
     </header>
 
     <main>
       <img src="http://localhost:3000/img/logoConTexto.png" id="imagen-logo-texto" alt="logo">
-      <div class="gamer-fixed-logo">
-        <div class="gamer-info">
+      <div class="Ropa-fixed-logo">
+        <div class="Ropa-info">
           <p>Creado por</p>
           <p>Marcos Escalera</p>
         </div>
       </div>
       
-      <h1 id="bienvenida"></h1>
+      <h1 id="bienvenido"></h1>
       <div id="contenedor-filtros">
-        <div>
-          <select name="categoria" id="catProducto" class="boton-filtro" required>
-                <option value="todos">Todos</option>
-                <option value="digital">Digital</option>
-                <option value="fisico">Fisico</option>
-          </select>
-        </div>
         <div class="botones-ordenar">
             <button id="ordenar-por-nombre" class="boton-filtro">Ordenar por Nombre (A-Z)</button>
             <button id="ordenar-por-precio" class="boton-filtro">Ordenar por Precio (Menor a Mayor)</button>
