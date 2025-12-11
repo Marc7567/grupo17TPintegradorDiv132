@@ -1,0 +1,28 @@
+<%- include("partials/head.ejs") %>
+
+    <%- include("partials/header.ejs") %>
+
+
+    <main>
+        <h1>Eliminar producto por ID</h1>
+        <form action="" id="getProductos-form">
+            <div>
+            <label for="idProd" id="label-idProd">ID del producto</label>
+            <input type="number" name="idProd" id="idProd" min="1" class="inTransColor">
+            </div>
+            <input type="submit" id="boton-consultar" value="Consultar">
+        </form>
+        <section id="contenedor-productos">
+            <ul id="listadoProductos"></ul>
+        </section>
+        <section id="contMensajeCreado">
+        </section>
+    </main>
+
+    <script src="js/eliminar.js">
+        
+
+        
+    </script>
+</body>
+</html>
