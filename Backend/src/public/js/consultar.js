@@ -1,7 +1,8 @@
-let contenedorMensaje = document.getElementById("contenedorMensaje")
+let contenedorMensaje = document.getElementById("contenedorMensaje");
 let contenedorProductos = document.getElementById("listadoProductos");
-let form = document.getElementById("getProductos-form")
-const URL_BASE = "http://localhost:3000/"
+let form = document.getElementById("getProductos-form");
+const URL_BASE = "http://localhost:3000/";
+
 form.addEventListener("submit", async event => {
     event.preventDefault() // prevenimos el envio por defecto del form
 
@@ -24,19 +25,16 @@ form.addEventListener("submit", async event => {
             }
 
     }catch(error){
-        console.error(error)
-    
+        console.error(error)    
     }
-
-}
-)
+})
 
 function mostrarProducto(p){
     let htmlProducto = `<li class="li-listados">
-                        <img src="${URL_BASE}${p.img_url}" alt="${p.nombre}" class="img-listados">
-                        <p>Id: ${p.id}</p>  <p>Nombre: ${p.nombre}</p>
-                        <strong>Precio: $${p.precio}</strong>
-                        </li>`;
+        <img src="${URL_BASE}${p.img_url}" alt="${p.nombre}" class="img-listados">
+        <p>Id: ${p.id}</p>  <p>Nombre: ${p.nombre}</p>
+        <strong>Precio: $${p.precio}</strong>
+        </li>`;
 
     contenedorProductos.innerHTML = htmlProducto;
     contenedorMensaje.innerHTML = ``

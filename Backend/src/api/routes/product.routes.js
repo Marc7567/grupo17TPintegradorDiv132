@@ -14,7 +14,6 @@ router.get("/:id", validarId , getProductById)
 // crear nuevo producto
 router.post("/",multerUploader.single("image"), createProduct)
 
-
 // PUT actualizar productos
 router.put("/", multerUploader.single("image") ,modifyProduct)
 

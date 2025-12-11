@@ -1,7 +1,6 @@
 import { Router } from "express";
 import { createVenta, getAllVentas, getVentaById } from "../controllers/ventas.controllers.js";
 
-
 const router = Router();
 
 // get all  ventas

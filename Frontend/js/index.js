@@ -14,32 +14,33 @@ function verificarNombreIngresado() {
     }
 }
 
-async function obtenerJuegos(limit, offset, tipo = "todos", orderBy = "") {
+async function obtenerRopas(limit, offset, tipo = "todos", orderBy = "") {
     try {
         const reqParams = `?limit=${limit}&offset=${offset}&soloActivos=true&categoria=${tipo}&orderBy=${orderBy}`
         const respuesta = await fetch(`${API_BASE_URL}${reqParams}`);
         const datos = await respuesta.json();
 
-        console.log("Datos de los juegos de la API:", datos);
-        if (!datos || !datos.payload || !datos.payload.rows || datos.payload.total == null) {
-            return { rows: [], total: 0 };
+        console.log("Datos API:", datos);
+
+        if (datos.payload && datos.payload.rows) {
+            return datos.payload;
         }
 
-        return datos.payload
+        return { rows: [], total: 0 };
 
     } catch (error) {
         console.error("Hubo un error al obtener la Ropa:", error);
-        return [];
+        return { rows: [], total: 0 };
     }
 }
 
 
 function guardarCarritosessionStorage() {
-    sessionStorage.setItem("carritoRopa", JSON.stringify(carrito));
+    sessionStorage.setItem("carritoRopas", JSON.stringify(carrito));
 }
 
 function cargarCarritosessionStorage() {
-    const carritoGuardado = sessionStorage.getItem("carritoRopa");
+    const carritoGuardado = sessionStorage.getItem("carritoRopas");
     if (carritoGuardado) {
         carrito = JSON.parse(carritoGuardado);
     }
@@ -56,7 +57,7 @@ const botonOrdenarPrecio = document.getElementById("ordenar-por-precio");
 
 const botonCategoria = document.getElementById("catProducto");
 
-const h1 = document.getElementById('bienvenida');
+const h1 = document.getElementById('bienvenido');
 
 let paginaActualIndice = document.getElementById("paginaActual")
 
@@ -64,7 +65,7 @@ const linkCarrito = document.getElementById("link-carrito")
 
 //*************************************************************************//
 async function filtrarProductos(tipo) {
-    let { rows } = await obtenerJuegos(prodPorPag, (paginaActual - 1) * prodPorPag, tipo);
+    let { rows } = await obtenerRopas(prodPorPag, (paginaActual - 1) * prodPorPag, tipo);
     mostrarProductosAnimacion(rows);
 }
 
@@ -74,19 +75,22 @@ function mostrarNombreBienvenidaCliente() {
 
     h1.textContent = `Bienvenido ${nombre}!`;
 }
+
 function mostrarProductos(array) {
+    todasLasRopas.rows = array;
+
     let cartaProducto = "";
     array.forEach((ropa) => {
         cartaProducto += `
         <div class="card-producto">
-          <img src="${URL_BASE}${ropa.img_url || "img/placeholder.png"}" alt="${ropa.nombre}" class="img-producto">
-          <h3>${ropa.nombre}</h3>
-          <p>${ropa.tipo.toUpperCase()}</p>
-          <p>$ ${ropa.precio}</p>
-          <button class="boton-agregar-a-carrito" onclick="agregarACarrito(${ropa.id
-            })"><img src="http://localhost:3000/img/svg-cart.svg" alt="" srcset="" class="add-cart-svg"></button>
-        </div>
-      `;
+            <img src="${URL_BASE+'img/'+ropa.img_url}" alt="${ropa.nombre}" class="img-producto">
+            <h3>${ropa.nombre}</h3>
+            <p>${ropa.tipo.toUpperCase()}</p>
+            <p>$ ${ropa.precio}</p>
+            <button class="boton-agregar-a-carrito" onclick="agregarACarrito(${ropa.id})">
+                Agregar al carrito
+            </button>
+        </div>`;
     });
     contenedorRopa.innerHTML = cartaProducto;
 }
@@ -126,14 +130,15 @@ function agregarACarrito(id) {
     linkCarrito.classList.add("rotate");
     setTimeout(() => linkCarrito.classList.remove("rotate"), 250);
 
-    //  console.log(carrito);
     guardarCarritosessionStorage();
 }
 
 
-//******************Ordenamiento*******************//
+//****************** Ordenamiento *******************//
 function ordenarPorPrecio() {
-    init(pag)
+    mostrarProductosAnimacion(
+        [...todasLasRopas.rows].sort((a, b) => a.precio - b.precio)
+    );
 }
 
 function ordenarPorNombre() {
@@ -143,7 +148,7 @@ function ordenarPorNombre() {
 }
 
 async function pasarDePagina() {
-    const { rows, total } = await obtenerJuegos(1, 0, sessionStorage.getItem("categoriaActual")); // solo para obtener total  
+    const { rows, total } = await obtenerRopas(1, 0, sessionStorage.getItem("categoriaActual")); // solo para obtener total  
     let maximasPagDisp = total / prodPorPag
     if (paginaActual < maximasPagDisp) {
         init(prodPorPag, paginaActual * prodPorPag, sessionStorage.getItem("categoriaActual"), sessionStorage.getItem("ordenActual"))
@@ -163,14 +168,12 @@ async function volverPaginaAtras() {
 
 }
 
-
-//************************************************************************ *//
-
+//******************************************************************************************************** *//
 async function init(limit = prodPorPag, offset = 0, tipo = "todos", orderBy = "") {
     verificarNombreIngresado()
     mostrarNombreBienvenidaCliente();
     cargarCarritosessionStorage();
-    const { rows, total } = await obtenerJuegos(limit, offset, tipo, orderBy);
+    const { rows, total } = await obtenerRopas(limit, offset, tipo, orderBy);
     console.log(rows)
     if (rows && rows.length > 0) {
         todasLasRopas = { rows, total };
@@ -181,7 +184,6 @@ async function init(limit = prodPorPag, offset = 0, tipo = "todos", orderBy = ""
 }
 
 init(prodPorPag, 0);
-
 
 botonCategoria.addEventListener("click", event => {
     if (event.target.value !== sessionStorage.getItem("categoriaActual")) {

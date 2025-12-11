@@ -4,7 +4,6 @@ import { comparePassword } from "../utils/bcrypt.js";
 /**
  * Middleware que verifica la presencia de campos obligatorios en req.body.
  * Si algún campo falta, detiene la solicitud y renderiza la página de login con un error.
- *
  * @param {string[]} fields Array de nombres de campos que deben estar presentes en req.body.
  * @returns Función de middleware (req, res, next) que ejecuta la validación.
  */

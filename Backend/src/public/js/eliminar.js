@@ -4,7 +4,7 @@ let form = document.getElementById("getProductos-form")
 
 form.addEventListener("submit", async event => {
     event.preventDefault() // prevenimos el envio por defecto del form
-
+    
     // parseamos a un objeto formdata la info del form
     let formData = new FormData(event.target);
 
@@ -24,21 +24,19 @@ form.addEventListener("submit", async event => {
         }
     } catch (error) {
         console.error(error)
-
     }
-
-}
-)
+})
 
 function mostrarProducto(p) {
     let htmlProducto = `<li class="li-listados">
-                        <img src="${p.img_url}" alt="${p.nombre}" class="img-listados">
-                        <p>Id: ${p.id} &nbsp; Nombre: ${p.nombre}</p>
-                        <strong>Precio: $${p.precio}</strong>
-                        </li>
-                        <li class="li-botonera">
-                            <input type="button" id="botonEliminarProducto" value="">
-                        </li>`;
+            <img src="${p.img_url}" alt="${p.nombre}" class="img-listados">
+            <p>Id: ${p.id} &nbsp; Nombre: ${p.nombre}</p>
+            <strong>Precio: $${p.precio}</strong>
+        </li>
+        <li class="li-botonera">
+            <input type="button" id="botonEliminarProducto" value="">
+        </li>`;
+
     contenedorProductos.innerHTML = htmlProducto
     let eliminar_producto_boton = document.getElementById("botonEliminarProducto")
     eliminar_producto_boton.addEventListener("click", event => {
@@ -50,9 +48,7 @@ function mostrarProducto(p) {
             eliminarProducto(p.id)
         }
     }
-    )
-
-}
+)}
 
 async function eliminarProducto(id) {
     let url = "http://localhost:3000/api/productos"

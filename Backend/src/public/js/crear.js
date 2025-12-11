@@ -1,6 +1,7 @@
 let url = `http://localhost:3000/api/productos`;
 let altaProductos_form = document.getElementById("altaProductos-form")
 let contMensajeCreado = document.getElementById("cont-mensaje-creado")
+
 altaProductos_form.addEventListener("submit", event => {
     event.preventDefault();
     let formData = new FormData(event.target);
@@ -41,7 +42,6 @@ async function enviarProducto(data){
 }
 
 // multer subir imagen
-
 const API_URL = "http://localhost:3000/";
 
 const dropArea = document.getElementById('dropArea');

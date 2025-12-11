@@ -6,10 +6,8 @@
     Estilos globales
 ///////////// */
 html { 
-  /* background-color: #003791; */
-  height: 100%;
-  /* background: linear-gradient(180deg, #003791, #000000); */
-  /* background-image: url("https://images.unsplash.com/photo-1621947081720-86970823b77a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGZvbmRvJTIwZGUlMjBwYW50YWxsYSUyMGRlJTIwcGxheXN0YXRpb258ZW58MHx8MHx8fDA%3D&fm=jpg&q=60&w=3000"); */
+  background-color: cyan; 
+  height: 100%;  
   background-repeat: no-repeat;
   background-size: cover;
   color: black;
@@ -40,11 +38,7 @@ main {
   align-items: center;
 }
 
-
-
-
 /* Estilos "Listado de productos" */
-
 #contenedor-productos{
   display: flex;
   flex-wrap: wrap;
@@ -412,4 +406,34 @@ nav ul a:hover {
 #container-pag-buttons button ion-icon{
   width: 30px;
   height: 30px;
+}
+
+#categoria-container {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+#catProducto {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 2px solid #ddd;
+  font-size: 15px;
+}
+
+/* Boton EXCEL*/
+.btn-descargar-excel {
+  background: #4CAF50;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  transition: 0.2s;
+  cursor: pointer;
+  margin-left: 15px;
+}
+
+.btn-descargar-excel:hover {
+  background: #45a049;
+  transform: scale(1.05);
 }

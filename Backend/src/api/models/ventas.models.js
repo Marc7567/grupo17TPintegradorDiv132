@@ -1,13 +1,14 @@
 import connection from "../database/db.js";
+
 /**
  * Consulta para obtener todos las ventas.
- *
  * @returns query promesa de consulta con array ventas de la db, donde el primer elemento son todas las filas de productos. (segundo es fields, los campos)
  */
 export const selectAllVentas = () => { 
-        const sql =  "SELECT * from ventas"
-        return connection.query(sql);
-    }
+    const sql =  "SELECT * FROM ventas"
+    return connection.query(sql);
+}
+
 /**
  * Consulta para obtener una venta específica por su Id.
  *
@@ -15,7 +16,7 @@ export const selectAllVentas = () => {
  * @returns query promesa con la venta segun el id de busqueda pasada por parametro
  */
 export const selectVentaById = (id) => {
-        const sql = "SELECT * from ventas where ventas.id=?"
+        const sql = "SELECT * FROM ventas WHERE id=?"
         return connection.query(sql,[id]);
 }
 /**
@@ -26,9 +27,9 @@ export const selectVentaById = (id) => {
  * @param {number} total El monto total de la venta.
  * @returns query promesa objeto de resultado de la inserción en la Db.
  */
-export const insertVenta = (fecha,nombre_usuario,total) => {
-    let consultaVentas = "INSERT INTO ventas(fecha,nombre_usuario,total) VALUES (?,?,?)"
-    return connection.query(consultaVentas, [fecha,nombre_usuario,total])
+export const insertVenta = (fecha, nombre_usuario, total) => {
+    let sql = "INSERT INTO ventas(fecha, nombre_usuario ,total) VALUES (?,?,?)"
+    return connection.query(sql, [fecha, nombre_usuario, total])
 }
 /**
  * consulta para creacion de venta_producto en db, la asociacion de la venta y el producto vendido
@@ -41,6 +42,6 @@ export const insertVenta = (fecha,nombre_usuario,total) => {
  * @returns query promesa objeto de resultado de la inserción en la Db
  */
 export const insertVentaProducto = (venta_id, producto_id, precio, cantidad) => {
-    let consultaVentasProducto = "INSERT INTO ventas_productos(venta_id, producto_id, precio, cantidad) VALUES (?,?,?,?)"
-    return connection.query(consultaVentasProducto, [venta_id, producto_id, precio, cantidad])
+    let sql = "INSERT INTO ventas_productos(venta_id, producto_id, precio, cantidad) VALUES (?,?,?,?)"
+    return connection.query(sql, [venta_id, producto_id, precio, cantidad])
 }

@@ -42,15 +42,15 @@ function mostrarCarrito() {
 
     carrito.forEach((item, indice) => {
         const subtotal = item.precio * item.cantidad;
+
         htmlCarrito += `
       <li class="list-carrritoProducto">
       <div class="cont-info-producto">
-        <img src="${URL_BASE}${item.img_url || "img/placeholder.png"}" alt="${item.nombre}" class="img_carrito">
+        <img src="${URL_BASE + 'img/' + item.img_url}" alt="${item.nombre}" class="img_carrito">
         <div class="card-carrito-producto">
             <h3>${item.nombre}</h3>
             <div class="cont-datos-producto">
-              <span>${item.tipo.toUpperCase() || "Sin categoría"} | $${item.precio}</span>
-              
+              <span>${item.tipo.toUpperCase() || "Sin categoría"} | $${item.precio}</span>              
             </div>
         </div>
       </div>
@@ -108,7 +108,6 @@ function imprimirTicket() {
     doc.save("ticket.pdf")
 
 }
-
 
 function aumentarCantidad(indice) {
     if (carrito[indice]) {
@@ -185,7 +184,6 @@ const confirmarCompra = async () => {
     sessionStorage.removeItem("nombreCliente")
     location.href = "bienvenido.html"
 };
-
 
 function initCarrito() {
     cargarCarritosessionStorage();

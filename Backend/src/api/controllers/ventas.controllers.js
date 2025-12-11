@@ -1,10 +1,8 @@
 import { insertVenta, selectAllVentas, selectVentaById, insertVentaProducto } from "../models/ventas.models.js";
 
-
 /**
  * Controlador de ruta (GET /ventas).
  * Obtiene y retorna un listado de todas las ventas registradas en la base de datos.
- *
  * @param {object} req Objeto de solicitud de Express. No espera parámetros de query.
  * @param {object} res Objeto de respuesta de Express.
  * @returns Respuesta HTTP 200 con el listado de ventas o 500 en caso de error.
@@ -27,10 +25,10 @@ export const getAllVentas = async (req, res) => {
         })
     }
 }
+
 /**
  * Controlador de ruta (GET /ventas/:id).
  * Busca y retorna una única venta de la base de datos por su ID.
- *
  * @param {object} req Objeto de solicitud de Express. Espera el ID de la venta en `req.params`.
  * @param {object} res Objeto de respuesta de Express.
  * @returns Respuesta HTTP 200 con la venta, 404 si no existe, o 500 en caso de error.
@@ -41,7 +39,6 @@ export const getAllVentas = async (req, res) => {
 export const getVentaById = async (req, res) => {
     try {
         let { id } = req.params;
-
         const [rows] = await selectVentaById(id);
 
         res.status(200).json({
@@ -59,7 +56,6 @@ export const getVentaById = async (req, res) => {
 /**
  * Controlador de ruta (POST /ventas).
  * Crea una nueva venta en la base de datos, calculando el total y registrando cada producto vendido.
- *
  * @param {object} req Objeto de solicitud de Express. Espera los detalles de la venta (`fecha`, `nombre_usuario`)
  * y un array de `productos` en `req.body`.
  * @param {object} res Objeto de respuesta de Express.
